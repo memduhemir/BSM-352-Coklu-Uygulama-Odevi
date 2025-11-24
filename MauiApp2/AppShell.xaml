@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiApp2.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiApp2"
+    Shell.FlyoutBehavior="Flyout">
+
+
+
+    <ShellContent
+        Title="Giriş Sayfası"
+        ContentTemplate="{DataTemplate local:GirisSayfasi}"
+        Route="GirisSayfasi" />
+
+    <ShellContent
+        Title="Kredi Hesaplama"
+        ContentTemplate="{DataTemplate local:KrediHesaplama}"
+        Route="KrediHesaplama" />
+
+    <ShellContent
+        Title="Vücut Kitle Endeksi"
+        ContentTemplate="{DataTemplate local:VkiHesaplama}"
+        Route="VkiHesaplama" />
+
+    <ShellContent
+        Title="Renk Seçici"
+        ContentTemplate="{DataTemplate local:RenkSecici}"
+        Route="RenkSecici" />
+
+</Shell>

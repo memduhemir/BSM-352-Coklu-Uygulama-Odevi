@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.RenkSecici"
+             Title="Renk Seçici"
+             x:Name="ColorPage">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+
+            <Label Text="Renk Seçici"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="White" 
+                   BackgroundColor="Black"
+                   Padding="10"/>
+
+            <!-- Renk Kodu Gösterimi -->
+            <Frame BorderColor="Gray"
+                   CornerRadius="10"
+                   Padding="15"
+                   BackgroundColor="White"
+                   HorizontalOptions="Center">
+                <Label x:Name="HexCodeLabel"
+                       Text="#000000"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="Black"
+                       HorizontalOptions="Center" />
+            </Frame>
+
+            <!-- Kontrol Paneli (Sliderlar ve Butonlar) -->
+            <Frame BackgroundColor="#CCFFFFFF"
+                   CornerRadius="15"
+                   Padding="20"
+                   BorderColor="Gray">
+                <VerticalStackLayout Spacing="15">
+                    
+                    <!-- Kırmızı Slider -->
+                    <VerticalStackLayout>
+                        <Label Text="Kırmızı (Red)" FontAttributes="Bold" TextColor="Red" />
+                        <Label Text="{Binding Source={x:Reference RedSlider}, Path=Value, StringFormat='{0:F0}'}"
+                               HorizontalOptions="End" TextColor="Black" />
+                        <Slider x:Name="RedSlider"
+                                Minimum="0"
+                                Maximum="255"
+                                Value="0"
+                                ThumbColor="Red"
+                                MinimumTrackColor="Red"
+                                ValueChanged="OnSliderValueChanged" />
+                    </VerticalStackLayout>
+
+                    <!-- Yeşil Slider -->
+                    <VerticalStackLayout>
+                        <Label Text="Yeşil (Green)" FontAttributes="Bold" TextColor="Green" />
+                        <Label Text="{Binding Source={x:Reference GreenSlider}, Path=Value, StringFormat='{0:F0}'}"
+                               HorizontalOptions="End" TextColor="Black" />
+                        <Slider x:Name="GreenSlider"
+                                Minimum="0"
+                                Maximum="255"
+                                Value="0"
+                                ThumbColor="Green"
+                                MinimumTrackColor="Green"
+                                ValueChanged="OnSliderValueChanged" />
+                    </VerticalStackLayout>
+
+                    <!-- Mavi Slider -->
+                    <VerticalStackLayout>
+                        <Label Text="Mavi (Blue)" FontAttributes="Bold" TextColor="Blue" />
+                        <Label Text="{Binding Source={x:Reference BlueSlider}, Path=Value, StringFormat='{0:F0}'}"
+                               HorizontalOptions="End" TextColor="Black" />
+                        <Slider x:Name="BlueSlider"
+                                Minimum="0"
+                                Maximum="255"
+                                Value="0"
+                                ThumbColor="Blue"
+                                MinimumTrackColor="Blue"
+                                ValueChanged="OnSliderValueChanged" />
+                    </VerticalStackLayout>
+
+                    <!-- Butonlar -->
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="Center" Margin="0,10,0,0">
+                        <Button Text="Kopyala"
+                                Clicked="OnCopyClicked"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White" />
+                        
+                        <Button Text="Rastgele Renk"
+                                Clicked="OnRandomClicked"
+                                BackgroundColor="{StaticResource Secondary}"
+                                TextColor="Black" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

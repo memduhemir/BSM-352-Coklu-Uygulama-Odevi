@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.VkiHesaplama"
+             Title="Vücut Kitle Endeksi"
+             BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30">
+
+            <Label Text="Vücut Kitle Ende Hesaplama"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource Primary}" />
+
+            <!-- Kilo Slider -->
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Kilo (kg)" FontAttributes="Bold" FontSize="18" />
+                <Label Text="{Binding Source={x:Reference WeightSlider}, Path=Value, StringFormat='{0:F0} kg'}"
+                       FontSize="24"
+                       HorizontalOptions="Center"
+                       TextColor="{StaticResource Secondary}" />
+                <Slider x:Name="WeightSlider"
+                        Minimum="30"
+                        Maximum="150"
+                        Value="70"
+                        ValueChanged="OnSliderValueChanged" />
+            </VerticalStackLayout>
+
+            <!-- Boy Slider -->
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Boy (cm)" FontAttributes="Bold" FontSize="18" />
+                <Label Text="{Binding Source={x:Reference HeightSlider}, Path=Value, StringFormat='{0:F0} cm'}"
+                       FontSize="24"
+                       HorizontalOptions="Center"
+                       TextColor="{StaticResource Secondary}" />
+                <Slider x:Name="HeightSlider"
+                        Minimum="100"
+                        Maximum="220"
+                        Value="170"
+                        ValueChanged="OnSliderValueChanged" />
+            </VerticalStackLayout>
+
+            <!-- Sonuç -->
+            <Frame BorderColor="{StaticResource Primary}"
+                   CornerRadius="15"
+                   Padding="20"
+                   Margin="0,20,0,0">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Vücut Kitle İndeksiniz" 
+                           FontAttributes="Bold" 
+                           FontSize="18" 
+                           HorizontalOptions="Center" />
+                    <Label x:Name="ResultLabel" 
+                           Text="-" 
+                           FontSize="36" 
+                           FontAttributes="Bold" 
+                           HorizontalOptions="Center" 
+                           TextColor="{StaticResource Primary}" />
+                    <Label x:Name="StatusLabel" 
+                           Text="" 
+                           FontSize="18" 
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
